@@ -418,23 +418,103 @@
             color: var(--text-primary);
         }
 
-        /* Hotel Cards */
+        /* Hotel Cards - Horizontal Scroll */
+        .hotels-section {
+            padding: 64px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hotels-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .hotels-scroll-container {
+            position: relative;
+        }
+
         .hotels-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            display: flex;
             gap: 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 16px;
+            margin: 0 -24px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        /* Scrollbar styling */
+        .hotels-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .hotels-grid::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 4px;
+        }
+
+        .hotels-grid::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .hotels-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
 
         .hotel-card {
+            min-width: 350px;
+            max-width: 350px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
             background: var(--bg-primary);
             border: 1px solid var(--border);
             border-radius: 2px;
             overflow: hidden;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, transform 0.2s;
         }
 
         .hotel-card:hover {
             border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        /* Scroll buttons */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.2s, border-color 0.2s;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .scroll-btn:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent);
+        }
+
+        .scroll-btn.left {
+            left: 0;
+        }
+
+        .scroll-btn.right {
+            right: 0;
         }
 
         .hotel-card-image {
@@ -623,6 +703,29 @@
                 text-align: center;
             }
         }
+
+        /* Mobile hotels scroll */
+        @media (max-width: 640px) {
+            .hotels-section {
+                padding: 48px 16px;
+            }
+
+            .hotels-grid {
+                gap: 16px;
+                margin: 0 -16px;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .hotel-card {
+                min-width: 280px;
+                max-width: 280px;
+            }
+
+            .scroll-btn {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -743,10 +846,10 @@
     </section>
 
     <!-- Explore Hotels -->
-    <section class="section">
-        <div class="section-header-row">
+    <section class="hotels-section">
+        <div class="hotels-header">
             <h2 data-i18n="exploreHotels.title">Utforska hotell</h2>
-            <a href="#" class="btn btn-outline" data-i18n="viewAll">Visa alla</a>
+            <a href="find-hotels.html" class="btn btn-secondary" data-i18n="viewAll">Visa alla</a>
         </div>
 
         <!-- Filter tabs -->
@@ -758,75 +861,127 @@
             <button class="filter-tab" data-i18n="filter.chain">Chain</button>
         </div>
 
-        <div class="hotels-grid">
-            <!-- Grand Hôtel Stockholm -->
-            <div class="hotel-card">
-                <div class="hotel-card-image">
-                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop"
-                         alt="Grand Hôtel Stockholm"
-                         loading="lazy">
-                    <span class="hotel-badge verified">★</span>
-                    <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
-                </div>
-                <div class="hotel-card-content">
-                    <div class="hotel-card-header">
-                        <h3>Grand Hôtel Stockholm</h3>
-                        <span class="category-tag luxury" data-i18n="filter.luxury">Luxury</span>
+        <div class="hotels-scroll-container">
+            <button class="scroll-btn left" onclick="scrollHotels(-1)">←</button>
+
+            <div class="hotels-grid" id="hotelsGrid">
+                <!-- Grand Hôtel Stockholm -->
+                <div class="hotel-card">
+                    <div class="hotel-card-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop"
+                             alt="Grand Hôtel Stockholm"
+                             loading="lazy">
+                        <span class="hotel-badge verified">★</span>
+                        <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
                     </div>
-                    <p class="hotel-location">Stockholm • 278 rum • ★★★★★</p>
-                    <p class="hotel-description" data-i18n="hotel001.desc">Stockholms ikoniska lyxhotell sedan 1874, beläget vid vattnet mittemot Kungliga Slottet.</p>
-                    <div class="hotel-card-footer">
-                        <span class="active-requests">3 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
-                        <a href="profile.html?type=hotel&id=hotel_sthlm_001" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                    <div class="hotel-card-content">
+                        <div class="hotel-card-header">
+                            <h3>Grand Hôtel Stockholm</h3>
+                            <span class="category-tag luxury" data-i18n="filter.luxury">Luxury</span>
+                        </div>
+                        <p class="hotel-location">Stockholm • 278 rum • ★★★★★</p>
+                        <p class="hotel-description" data-i18n="hotel001.desc">Stockholms ikoniska lyxhotell sedan 1874, beläget vid vattnet mittemot Kungliga Slottet.</p>
+                        <div class="hotel-card-footer">
+                            <span class="active-requests">3 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
+                            <a href="profile.html?type=hotel&id=hotel_sthlm_001" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ett Hem -->
+                <div class="hotel-card">
+                    <div class="hotel-card-image">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=600&fit=crop"
+                             alt="Ett Hem"
+                             loading="lazy">
+                        <span class="hotel-badge verified">★</span>
+                        <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
+                    </div>
+                    <div class="hotel-card-content">
+                        <div class="hotel-card-header">
+                            <h3>Ett Hem</h3>
+                            <span class="category-tag boutique" data-i18n="filter.boutique">Boutique</span>
+                        </div>
+                        <p class="hotel-location">Stockholm • 25 rum • ★★★★★</p>
+                        <p class="hotel-description" data-i18n="hotel002.desc">Skandinaviens mest omtalade boutiquehotell. Design av Ilse Crawford.</p>
+                        <div class="hotel-card-footer">
+                            <span class="active-requests">1 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
+                            <a href="profile.html?type=hotel&id=hotel_sthlm_002" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Hotel -->
+                <div class="hotel-card">
+                    <div class="hotel-card-image">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=600&fit=crop"
+                             alt="Bank Hotel"
+                             loading="lazy">
+                        <span class="hotel-badge verified">★</span>
+                        <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
+                    </div>
+                    <div class="hotel-card-content">
+                        <div class="hotel-card-header">
+                            <h3>Bank Hotel</h3>
+                            <span class="category-tag boutique" data-i18n="filter.boutique">Boutique</span>
+                        </div>
+                        <p class="hotel-location">Stockholm • 115 rum • ★★★★★</p>
+                        <p class="hotel-description" data-i18n="hotel003.desc">Art Deco-inspirerat boutiquehotell i en historisk bankbyggnad.</p>
+                        <div class="hotel-card-footer">
+                            <span class="active-requests">2 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
+                            <a href="profile.html?type=hotel&id=hotel_sthlm_003" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nobis Hotel -->
+                <div class="hotel-card">
+                    <div class="hotel-card-image">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=600&fit=crop"
+                             alt="Nobis Hotel"
+                             loading="lazy">
+                        <span class="hotel-badge verified">★</span>
+                        <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
+                    </div>
+                    <div class="hotel-card-content">
+                        <div class="hotel-card-header">
+                            <h3>Nobis Hotel</h3>
+                            <span class="category-tag luxury" data-i18n="filter.luxury">Luxury</span>
+                        </div>
+                        <p class="hotel-location">Stockholm • 201 rum • ★★★★★</p>
+                        <p class="hotel-description" data-i18n="hotel004.desc">Elegant lyxhotell i två sammanbyggda 1800-talspalats vid Norrmalmstorg.</p>
+                        <div class="hotel-card-footer">
+                            <span class="active-requests">2 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
+                            <a href="profile.html?type=hotel&id=hotel_sthlm_004" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Miss Clara -->
+                <div class="hotel-card">
+                    <div class="hotel-card-image">
+                        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=600&fit=crop"
+                             alt="Miss Clara"
+                             loading="lazy">
+                        <span class="hotel-badge verified">★</span>
+                        <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
+                    </div>
+                    <div class="hotel-card-content">
+                        <div class="hotel-card-header">
+                            <h3>Miss Clara</h3>
+                            <span class="category-tag boutique" data-i18n="filter.boutique">Boutique</span>
+                        </div>
+                        <p class="hotel-location">Stockholm • 92 rum • ★★★★</p>
+                        <p class="hotel-description" data-i18n="hotel005.desc">Charmigt boutiquehotell i en ombyggd flickskola från Art Nouveau-eran.</p>
+                        <div class="hotel-card-footer">
+                            <span class="active-requests">4 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
+                            <a href="profile.html?type=hotel&id=hotel_sthlm_005" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Ett Hem -->
-            <div class="hotel-card">
-                <div class="hotel-card-image">
-                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&h=600&fit=crop"
-                         alt="Ett Hem"
-                         loading="lazy">
-                    <span class="hotel-badge verified">★</span>
-                    <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
-                </div>
-                <div class="hotel-card-content">
-                    <div class="hotel-card-header">
-                        <h3>Ett Hem</h3>
-                        <span class="category-tag boutique" data-i18n="filter.boutique">Boutique</span>
-                    </div>
-                    <p class="hotel-location">Stockholm • 25 rum • ★★★★★</p>
-                    <p class="hotel-description" data-i18n="hotel002.desc">Skandinaviens mest omtalade boutiquehotell. Design av Ilse Crawford.</p>
-                    <div class="hotel-card-footer">
-                        <span class="active-requests">1 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
-                        <a href="profile.html?type=hotel&id=hotel_sthlm_002" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bank Hotel -->
-            <div class="hotel-card">
-                <div class="hotel-card-image">
-                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=600&fit=crop"
-                         alt="Bank Hotel"
-                         loading="lazy">
-                    <span class="hotel-badge verified">★</span>
-                    <span class="hotel-badge seeking-ugc" data-i18n="seekingUgc">Seeking UGC</span>
-                </div>
-                <div class="hotel-card-content">
-                    <div class="hotel-card-header">
-                        <h3>Bank Hotel</h3>
-                        <span class="category-tag boutique" data-i18n="filter.boutique">Boutique</span>
-                    </div>
-                    <p class="hotel-location">Stockholm • 115 rum • ★★★★★</p>
-                    <p class="hotel-description" data-i18n="hotel003.desc">Art Deco-inspirerat boutiquehotell i en historisk bankbyggnad.</p>
-                    <div class="hotel-card-footer">
-                        <span class="active-requests">2 <span data-i18n="activeRequests">aktiva förfrågningar</span></span>
-                        <a href="profile.html?type=hotel&id=hotel_sthlm_003" class="btn-secondary" data-i18n="viewProfile">Visa profil</a>
-                    </div>
-                </div>
-            </div>
+            <button class="scroll-btn right" onclick="scrollHotels(1)">→</button>
         </div>
     </section>
 
@@ -989,6 +1144,12 @@
                 },
                 hotel003: {
                     desc: 'Art Deco-inspirerat boutiquehotell i en historisk bankbyggnad.'
+                },
+                hotel004: {
+                    desc: 'Elegant lyxhotell i två sammanbyggda 1800-talspalats vid Norrmalmstorg.'
+                },
+                hotel005: {
+                    desc: 'Charmigt boutiquehotell i en ombyggd flickskola från Art Nouveau-eran.'
                 }
             },
             en: {
@@ -1075,6 +1236,12 @@
                 },
                 hotel003: {
                     desc: 'Art Deco-inspired boutique hotel in a historic bank building.'
+                },
+                hotel004: {
+                    desc: 'Elegant luxury hotel in two connected 19th-century palaces at Norrmalmstorg.'
+                },
+                hotel005: {
+                    desc: 'Charming boutique hotel in a converted Art Nouveau-era girls school.'
                 }
             }
         };
@@ -1126,6 +1293,16 @@
         function changeLang(lang) {
             localStorage.setItem('stayfindr-lang', lang);
             applyTranslations(lang);
+        }
+
+        // Hotel scroll function
+        function scrollHotels(direction) {
+            const grid = document.getElementById('hotelsGrid');
+            const scrollAmount = 374; // card width (350) + gap (24)
+            grid.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
         }
 
         // Event listeners
