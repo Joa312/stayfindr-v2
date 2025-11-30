@@ -43,6 +43,8 @@
             color: var(--text-primary);
             min-height: 100vh;
             line-height: 1.5;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Header */
@@ -829,15 +831,82 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <div class="footer-text">© 2025 STAYFINDR. <span data-i18n="footer.rights">Alla rättigheter förbehållna.</span></div>
-            <div class="footer-links">
-                <a href="#" data-i18n="footer.terms">Villkor</a>
-                <a href="#" data-i18n="footer.privacy">Integritet</a>
-                <a href="#" data-i18n="footer.contact">Kontakt</a>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-grid">
+
+          <!-- Column 1: About Stayfindr -->
+          <div class="footer-column">
+            <h4>Stayfindr</h4>
+            <p class="footer-tagline">Connecting hotels with content creators for authentic storytelling.</p>
+            <div class="footer-social">
+              <a href="https://instagram.com/stayfindr" target="_blank" aria-label="Instagram">📸</a>
+              <a href="https://linkedin.com/company/stayfindr" target="_blank" aria-label="LinkedIn">💼</a>
+              <a href="https://twitter.com/stayfindr" target="_blank" aria-label="Twitter">🐦</a>
             </div>
+          </div>
+
+          <!-- Column 2: Get Started -->
+          <div class="footer-column">
+            <h4>Get Started</h4>
+            <ul>
+              <li><a href="signup-influencer.html">Sign up as Influencer</a></li>
+              <li><a href="signup-hotel.html">Sign up as Hotel</a></li>
+              <li><a href="how-it-works.html">How it works</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Support -->
+          <div class="footer-column">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="contact.html">Contact us</a></li>
+              <li><a href="help.html">Help center</a></li>
+              <li><a href="mailto:support@stayfindr.com">support@stayfindr.com</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4: Legal -->
+          <div class="footer-column">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="terms.html">Terms of Service</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="gdpr.html">GDPR</a></li>
+              <li><a href="cookies.html">Cookie Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 5: Company -->
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html">About us</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="press.html">Press</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+
         </div>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-left">
+            <span>© 2025 Stayfindr AB. All rights reserved.</span>
+            <span class="footer-separator">•</span>
+            <span>Stockholm, Sweden 🇸🇪</span>
+          </div>
+          <div class="footer-bottom-right">
+            <div class="footer-lang">
+              <button class="footer-lang-btn" data-lang="sv">Svenska</button>
+              <span>|</span>
+              <button class="footer-lang-btn" data-lang="en">English</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <script>
