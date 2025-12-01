@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv" data-theme="light">
+<html lang="sv" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -679,6 +679,117 @@
             margin: 0;
         }
 
+        /* Settings Dropdown */
+        .settings-dropdown {
+            position: relative;
+        }
+
+        .settings-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            min-width: 150px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+        }
+
+        .settings-menu.show {
+            display: block;
+        }
+
+        .settings-item {
+            width: 100%;
+            padding: 12px 16px;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .settings-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Get Started Cards */
+        .get-started-section {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .get-started-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .get-started-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 2px;
+            padding: 48px 40px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .get-started-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .get-started-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .get-started-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .get-started-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .get-started-arrow {
+            display: inline-block;
+            font-size: 24px;
+            color: var(--accent);
+            transition: transform 0.2s;
+        }
+
+        .get-started-card:hover .get-started-arrow {
+            transform: translateX(8px);
+        }
+
+        /* Footer social text styling */
+        .footer-social a {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .nav-links {
@@ -694,8 +805,13 @@
             }
 
             .steps-grid,
-            .two-col {
+            .two-col,
+            .get-started-cards {
                 grid-template-columns: 1fr;
+            }
+
+            .get-started-card {
+                padding: 32px 24px;
             }
 
             .footer-inner {
@@ -747,15 +863,23 @@
             </nav>
 
             <div class="header-actions">
+                <a href="#" class="btn btn-outline" data-i18n="nav.login">Logga in</a>
                 <select class="lang-select" id="langSelect">
                     <option value="sv">SV</option>
                     <option value="en">EN</option>
                 </select>
-                <button class="theme-toggle" id="themeToggle" title="Byt tema">
-                    <span id="themeIcon">☀️</span>
-                </button>
-                <a href="#" class="btn btn-ghost" data-i18n="nav.login">Logga in</a>
-                <a href="#" class="btn btn-primary" data-i18n="nav.getStarted">Kom igång</a>
+                <div class="settings-dropdown">
+                    <button class="theme-toggle" id="settingsToggle" title="Inställningar">
+                        <span>⚙️</span>
+                    </button>
+                    <div class="settings-menu" id="settingsMenu">
+                        <button class="settings-item" id="themeToggle">
+                            <span id="themeIcon">🌙</span>
+                            <span data-i18n="settings.theme">Tema</span>
+                        </button>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary">Create Dashboard</a>
             </div>
         </div>
     </header>
@@ -763,13 +887,30 @@
     <!-- Hero -->
     <section class="hero">
         <div class="hero-inner">
-            <span class="hero-badge" data-i18n="hero.badge">Marketplace för hotell & influencers</span>
-            <h1 data-i18n="hero.title">Koppla samman hotell med rätt influencers</h1>
+            <h1>Skapa innehåll. Välj Bo gratis eller Tjäna pengar</h1>
             <p data-i18n="hero.subtitle">STAYFINDR gör det enkelt för hotell att hitta kvalificerade influencers och för influencers att hitta autentiska samarbeten.</p>
-            <div class="hero-buttons">
-                <a href="hotel-dashboard.html" class="btn btn-primary" data-i18n="hero.hotelBtn">Jag är hotell</a>
-                <a href="influencer-dashboard.html" class="btn btn-outline" data-i18n="hero.influencerBtn">Jag är influencer</a>
-            </div>
+        </div>
+    </section>
+
+    <!-- Kom igång Section -->
+    <section class="section get-started-section">
+        <div class="section-header">
+            <h2>Kom igång</h2>
+            <p>Välj din roll för att börja</p>
+        </div>
+        <div class="get-started-cards">
+            <a href="hotel-dashboard.html" class="get-started-card">
+                <div class="get-started-icon">🏨</div>
+                <h3>Jag är hotell</h3>
+                <p>Hitta influencers för autentiskt innehåll och nå nya gäster</p>
+                <span class="get-started-arrow">→</span>
+            </a>
+            <a href="influencer-dashboard.html" class="get-started-card">
+                <div class="get-started-icon">📸</div>
+                <h3>Jag är influencer</h3>
+                <p>Bo gratis eller tjäna pengar genom hotellsamarbeten</p>
+                <span class="get-started-arrow">→</span>
+            </a>
         </div>
     </section>
 
@@ -997,9 +1138,9 @@
             <div class="footer-logo">STAYFINDR</div>
             <p class="footer-tagline">Connecting hotels with content creators for authentic storytelling.</p>
             <div class="footer-social">
-              <a href="https://instagram.com/stayfindr" target="_blank" aria-label="Instagram">📸</a>
-              <a href="https://linkedin.com/company/stayfindr" target="_blank" aria-label="LinkedIn">💼</a>
-              <a href="https://twitter.com/stayfindr" target="_blank" aria-label="Twitter">🐦</a>
+              <a href="https://instagram.com/stayfindr" target="_blank" aria-label="Instagram">IG</a>
+              <a href="https://linkedin.com/company/stayfindr" target="_blank" aria-label="LinkedIn">IN</a>
+              <a href="https://twitter.com/stayfindr" target="_blank" aria-label="Twitter">X</a>
             </div>
           </div>
 
@@ -1268,7 +1409,7 @@
 
         // Theme toggle
         function initTheme() {
-            const saved = localStorage.getItem('stayfindr-theme') || 'light';
+            const saved = localStorage.getItem('stayfindr-theme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
             updateThemeIcon(saved);
         }
@@ -1308,9 +1449,28 @@
             });
         }
 
+        // Settings dropdown
+        function initSettingsDropdown() {
+            const settingsToggle = document.getElementById('settingsToggle');
+            const settingsMenu = document.getElementById('settingsMenu');
+
+            settingsToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                settingsMenu.classList.toggle('show');
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!settingsMenu.contains(e.target) && !settingsToggle.contains(e.target)) {
+                    settingsMenu.classList.remove('show');
+                }
+            });
+        }
+
         // Event listeners
         document.getElementById('themeToggle').addEventListener('click', toggleTheme);
         document.getElementById('langSelect').addEventListener('change', (e) => changeLang(e.target.value));
+        initSettingsDropdown();
 
         // Initialize
         initTheme();
