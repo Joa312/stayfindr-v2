@@ -1,0 +1,157 @@
+# Stayfindr Marketplace - Project Initialization Snapshot
+# Generated: 2025-12-08
+# Commit: dd416718b53cee9c2ab3c448850305c68a6c4909
+
+## Project Info
+PROJECT_NAME=stayfindr-v2
+PROJECT_TYPE=static-website
+LANGUAGE=html,css,javascript
+FRAMEWORK=vanilla
+
+## Repository
+REPO_URL=https://github.com/Joa312/stayfindr-v2
+BRANCH=main
+
+## Tech Stack
+FRONTEND=HTML, CSS, JavaScript
+BACKEND=PocketBase (planned)
+PAYMENTS=Stripe Connect (planned)
+STORAGE=Cloudflare R2 (planned)
+FONTS=DM Sans (Google Fonts)
+
+## Design System
+FONT_FAMILY="DM Sans"
+BORDER_RADIUS=2px
+THEME_DEFAULT=light
+THEME_STORAGE_KEY=stayfindr-theme
+LANG_DEFAULT=sv
+LANG_STORAGE_KEY=stayfindr-lang
+MAX_WIDTH=1200px
+
+## Color Palette (Light Theme)
+COLOR_BG_PRIMARY=#FFFFFF
+COLOR_BG_SECONDARY=#F9FAFB
+COLOR_TEXT_PRIMARY=#111827
+COLOR_TEXT_SECONDARY=#6B7280
+COLOR_BORDER=#E5E7EB
+COLOR_ACCENT=#111827
+COLOR_SUCCESS=#10B981
+COLOR_WARNING=#F59E0B
+COLOR_ERROR=#EF4444
+
+## Color Palette (Dark Theme)
+DARK_BG_PRIMARY=#111827
+DARK_BG_SECONDARY=#1F2937
+DARK_TEXT_PRIMARY=#F9FAFB
+DARK_TEXT_SECONDARY=#9CA3AF
+DARK_BORDER=#374151
+DARK_ACCENT=#F9FAFB
+
+## Responsive Breakpoints
+BREAKPOINT_TABLET=1024px
+BREAKPOINT_SMALL_TABLET=768px
+BREAKPOINT_MOBILE=640px
+BREAKPOINT_EXTRA_SMALL=380px
+
+## Project Structure
+FILES_TOTAL=15
+LINES_TOTAL=14870
+
+### Pages (HTML)
+PAGE_INDEX=index.html                         # 1480 lines - Landing page
+PAGE_HOTEL_DASHBOARD=hotel-dashboard.html     # 1348 lines - Hotel dashboard
+PAGE_INFLUENCER_DASHBOARD=influencer-dashboard.html # 1385 lines - Influencer dashboard
+PAGE_PROFILE=profile.html                     # 1658 lines - Profile view
+PAGE_FIND_HOTELS=find-hotels.html             # 1017 lines - Hotel search
+PAGE_HOTEL_PROFILE=hotel-profile.html         #  683 lines - Hotel profile
+PAGE_CONTENT_STUDIO=content-studio.html       # 1390 lines - Content creation
+PAGE_CREATE_PROPOSAL=create-proposal.html     #  850 lines - Proposal form
+PAGE_DEAL_FLOW=deal-flow.html                 # 1143 lines - Deal workflow
+PAGE_REVIEW_DELIVERY=review-delivery.html     #  957 lines - Review content
+
+### Shared Resources
+FILE_STYLES=styles.css                        #  672 lines - Shared responsive styles
+FILE_SHARED_JS=shared.js                      #  762 lines - Theme, i18n, utilities
+FILE_JSX=StayfindrMarketplace.jsx             # 1143 lines - React component (alt)
+
+### Documentation
+FILE_README=README.md                         #  139 lines - Project documentation
+FILE_CLAUDE=CLAUDE.md                         #  243 lines - AI assistant guide
+
+## Data Model (PocketBase Collections)
+COLLECTION_USERS=users
+COLLECTION_HOTELS=hotels
+COLLECTION_INFLUENCERS=influencers
+COLLECTION_REQUESTS=hotel_content_requests
+COLLECTION_DEALS=deals
+COLLECTION_DELIVERIES=content_deliveries
+COLLECTION_PAYMENTS=payments
+COLLECTION_NOTIFICATIONS=notifications
+COLLECTION_REVIEWS=reviews
+
+## Deal Status Flow
+STATUS_PROPOSED=proposed
+STATUS_ACCEPTED=accepted
+STATUS_IN_PROGRESS=in_progress
+STATUS_DELIVERED=delivered
+STATUS_REVISION_REQUESTED=revision_requested
+STATUS_APPROVED=approved
+STATUS_PAID=paid
+
+## Hotel Categories
+CATEGORY_LUXURY=luxury
+CATEGORY_BOUTIQUE=boutique
+CATEGORY_BUDGET=budget
+CATEGORY_CHAIN=chain
+
+## Influencer Ranking
+RANK_GOLD_MIN=80
+RANK_SILVER_MIN=60
+RANK_BRONZE_MIN=40
+RANK_MAX_SCORE=100
+
+## Business Model
+FEE_REGISTRATION=10
+FEE_PLATFORM=20
+CURRENCY=USD
+
+## i18n Languages
+LANG_SWEDISH=sv
+LANG_ENGLISH=en
+
+## Key Functions (shared.js)
+FUNC_INIT_THEME=initTheme()
+FUNC_TOGGLE_THEME=toggleTheme()
+FUNC_UPDATE_THEME_ICON=updateThemeIcon(theme)
+FUNC_INIT_LANG=initLang()
+FUNC_CHANGE_LANG=changeLang(lang)
+FUNC_APPLY_TRANSLATIONS=applyTranslations(lang)
+FUNC_GET_NESTED_VALUE=getNestedValue(obj, path)
+FUNC_INIT_SHARED=initShared()
+
+## CSS Class Naming Convention
+# Components: .component-name (e.g., .hotel-card, .stat-card)
+# Buttons: .btn, .btn-primary, .btn-outline, .btn-ghost, .btn-secondary
+# Layout: .header, .sidebar, .main, .footer
+# States: .active, .show, .verified
+
+## File Dependencies
+# All HTML pages include:
+#   - styles.css (shared responsive styles)
+#   - shared.js (theme, i18n, utilities)
+#   - Google Fonts: DM Sans
+#   - Inline <style> block with CSS variables
+
+## Development Commands
+CMD_RUN=open index.html
+CMD_CLONE=git clone https://github.com/Joa312/stayfindr-v2.git
+
+## Roadmap Status
+DONE_MOCKUP_V1=true
+DONE_MOCKUP_V2=true
+DONE_PROTOTYPE=true
+DONE_THEME_TOGGLE=true
+DONE_LANGUAGE_SUPPORT=true
+TODO_POCKETBASE=false
+TODO_STRIPE=false
+TODO_BETA_LAUNCH=false
