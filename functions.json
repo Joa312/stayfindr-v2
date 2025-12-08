@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Stayfindr Marketplace Functions",
+  "version": "1.0.0",
+  "generated": "2025-12-08",
+  "description": "Documentation of all JavaScript functions in the Stayfindr Marketplace project",
+  "totalFunctions": 14,
+  "categories": {
+    "theme": 4,
+    "i18n": 4,
+    "utilities": 2,
+    "ui": 3,
+    "react": 4
+  },
+  "files": {
+    "shared.js": {
+      "path": "shared.js",
+      "description": "Shared JavaScript utilities for theme, language, and translations",
+      "functions": [
+        "getNestedValue",
+        "applyTranslations",
+        "initTheme",
+        "updateThemeIcon",
+        "toggleTheme",
+        "initLang",
+        "changeLang",
+        "initShared"
+      ],
+      "exports": [
+        "hotelsData",
+        "translations",
+        "cssVariables",
+        "getNestedValue",
+        "applyTranslations",
+        "initTheme",
+        "updateThemeIcon",
+        "toggleTheme",
+        "initLang",
+        "changeLang",
+        "initShared"
+      ]
+    },
+    "index.html": {
+      "path": "index.html",
+      "description": "Landing page with hotel scroll and settings dropdown",
+      "functions": [
+        "scrollHotels",
+        "initSettingsDropdown"
+      ]
+    },
+    "profile.html": {
+      "path": "profile.html",
+      "description": "Profile page with initialization",
+      "functions": [
+        "initProfile"
+      ]
+    },
+    "find-hotels.html": {
+      "path": "find-hotels.html",
+      "description": "Hotel search page with language switcher",
+      "functions": [
+        "setLanguage"
+      ]
+    },
+    "StayfindrMarketplace.jsx": {
+      "path": "StayfindrMarketplace.jsx",
+      "description": "React component alternative design",
+      "functions": [
+        "StayfindrMarketplace",
+        "formatFollowers",
+        "getRankBadge",
+        "getCategoryLabel"
+      ]
+    }
+  },
+  "functions": [
+    {
+      "name": "getNestedValue",
+      "category": "utilities",
+      "source": "shared.js",
+      "line": 647,
+      "signature": "getNestedValue(obj, path)",
+      "parameters": [
+        {
+          "name": "obj",
+          "type": "Object",
+          "description": "The object to search"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Dot-notation path (e.g., 'contentStudio.title')"
+        }
+      ],
+      "returns": {
+        "type": "string|undefined",
+        "description": "The value at the path or undefined"
+      },
+      "description": "Get nested value from object using dot notation",
+      "example": "getNestedValue(translations.sv, 'nav.hotels') // 'Hotell'",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "applyTranslations",
+      "category": "i18n",
+      "source": "shared.js",
+      "line": 655,
+      "signature": "applyTranslations(lang)",
+      "parameters": [
+        {
+          "name": "lang",
+          "type": "string",
+          "description": "Language code ('sv' or 'en')"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Apply translations to all elements with data-i18n attribute",
+      "example": "applyTranslations('en')",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "initTheme",
+      "category": "theme",
+      "source": "shared.js",
+      "line": 669,
+      "signature": "initTheme()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Initialize theme from localStorage. Sets data-theme attribute on document and updates icon.",
+      "storageKey": "stayfindr-theme",
+      "defaultValue": "light",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "updateThemeIcon",
+      "category": "theme",
+      "source": "shared.js",
+      "line": 679,
+      "signature": "updateThemeIcon(theme)",
+      "parameters": [
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "'light' or 'dark'"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Update theme toggle icon based on current theme",
+      "icons": {
+        "light": "☀️",
+        "dark": "🌙"
+      },
+      "targetElement": "#themeIcon",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "toggleTheme",
+      "category": "theme",
+      "source": "shared.js",
+      "line": 689,
+      "signature": "toggleTheme()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Toggle between light and dark theme. Updates localStorage and DOM.",
+      "storageKey": "stayfindr-theme",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "initLang",
+      "category": "i18n",
+      "source": "shared.js",
+      "line": 700,
+      "signature": "initLang()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Initialize language from localStorage. Sets language select value and applies translations.",
+      "storageKey": "stayfindr-lang",
+      "defaultValue": "sv",
+      "targetElement": "#langSelect",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "changeLang",
+      "category": "i18n",
+      "source": "shared.js",
+      "line": 713,
+      "signature": "changeLang(lang)",
+      "parameters": [
+        {
+          "name": "lang",
+          "type": "string",
+          "description": "Language code ('sv' or 'en')"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Change language and apply translations. Saves to localStorage.",
+      "storageKey": "stayfindr-lang",
+      "usedIn": ["shared.js", "index.html", "hotel-dashboard.html", "influencer-dashboard.html", "profile.html", "content-studio.html", "create-proposal.html", "deal-flow.html", "hotel-profile.html", "review-delivery.html"]
+    },
+    {
+      "name": "initShared",
+      "category": "utilities",
+      "source": "shared.js",
+      "line": 722,
+      "signature": "initShared()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Initialize all shared functionality. Sets up event listeners for theme toggle and language select, then calls initTheme() and initLang().",
+      "autoInit": true,
+      "eventListeners": [
+        {
+          "element": "#themeToggle",
+          "event": "click",
+          "handler": "toggleTheme"
+        },
+        {
+          "element": "#langSelect",
+          "event": "change",
+          "handler": "changeLang"
+        }
+      ],
+      "usedIn": ["shared.js"]
+    },
+    {
+      "name": "scrollHotels",
+      "category": "ui",
+      "source": "index.html",
+      "line": 1443,
+      "signature": "scrollHotels(direction)",
+      "parameters": [
+        {
+          "name": "direction",
+          "type": "number",
+          "description": "-1 for left, 1 for right"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Scroll the hotel cards horizontally by one card width (374px = 350px card + 24px gap)",
+      "scrollAmount": 374,
+      "targetElement": "#hotelsGrid",
+      "usedIn": ["index.html"]
+    },
+    {
+      "name": "initSettingsDropdown",
+      "category": "ui",
+      "source": "index.html",
+      "line": 1453,
+      "signature": "initSettingsDropdown()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Initialize settings dropdown menu with toggle and outside-click-to-close functionality",
+      "targetElements": ["#settingsToggle", "#settingsMenu"],
+      "usedIn": ["index.html"]
+    },
+    {
+      "name": "initProfile",
+      "category": "ui",
+      "source": "profile.html",
+      "line": 1629,
+      "signature": "initProfile()",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Initialize profile page specific functionality",
+      "usedIn": ["profile.html"]
+    },
+    {
+      "name": "setLanguage",
+      "category": "i18n",
+      "source": "find-hotels.html",
+      "line": 1001,
+      "signature": "setLanguage(lang)",
+      "parameters": [
+        {
+          "name": "lang",
+          "type": "string",
+          "description": "Language code ('sv' or 'en')"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "No return value"
+      },
+      "description": "Set language for the find-hotels page (alternative implementation)",
+      "usedIn": ["find-hotels.html"]
+    },
+    {
+      "name": "formatFollowers",
+      "category": "react",
+      "source": "StayfindrMarketplace.jsx",
+      "line": 27,
+      "signature": "formatFollowers(num)",
+      "parameters": [
+        {
+          "name": "num",
+          "type": "number",
+          "description": "Number of followers"
+        }
+      ],
+      "returns": {
+        "type": "string",
+        "description": "Formatted string (e.g., '245K', '1.2M')"
+      },
+      "description": "Format follower count to human-readable string",
+      "example": "formatFollowers(245000) // '245.0K'",
+      "usedIn": ["StayfindrMarketplace.jsx"]
+    },
+    {
+      "name": "getRankBadge",
+      "category": "react",
+      "source": "StayfindrMarketplace.jsx",
+      "line": 33,
+      "signature": "getRankBadge(score)",
+      "parameters": [
+        {
+          "name": "score",
+          "type": "number",
+          "description": "Influencer ranking score (0-100)"
+        }
+      ],
+      "returns": {
+        "type": "Object",
+        "description": "{ label: string, class: string }"
+      },
+      "description": "Get rank badge based on influencer score",
+      "rankThresholds": {
+        "gold": 80,
+        "silver": 60,
+        "bronze": 40
+      },
+      "example": "getRankBadge(92) // { label: 'Guld', class: 'badge-gold' }",
+      "usedIn": ["StayfindrMarketplace.jsx"]
+    },
+    {
+      "name": "getCategoryLabel",
+      "category": "react",
+      "source": "StayfindrMarketplace.jsx",
+      "line": 40,
+      "signature": "getCategoryLabel(cat)",
+      "parameters": [
+        {
+          "name": "cat",
+          "type": "string",
+          "description": "Hotel category key"
+        }
+      ],
+      "returns": {
+        "type": "string",
+        "description": "Swedish label for the category"
+      },
+      "description": "Get Swedish label for hotel category",
+      "categoryMap": {
+        "luxury": "Lyxhotell",
+        "boutique": "Boutique",
+        "budget": "Budget",
+        "chain": "Kedja"
+      },
+      "example": "getCategoryLabel('luxury') // 'Lyxhotell'",
+      "usedIn": ["StayfindrMarketplace.jsx"]
+    }
+  ],
+  "dataObjects": [
+    {
+      "name": "hotelsData",
+      "source": "shared.js",
+      "type": "Array<Object>",
+      "description": "Sample hotel data for the marketplace",
+      "itemCount": 3,
+      "schema": {
+        "id": "string",
+        "name": "string",
+        "address": "string",
+        "phone": "string",
+        "email": "string",
+        "website": "string",
+        "image": "string (URL)",
+        "rooms": "number",
+        "stars": "number (1-5)",
+        "category": "string (luxury|boutique|budget|chain)",
+        "description_sv": "string",
+        "description_en": "string",
+        "is_verified": "boolean",
+        "seeking_ugc": "boolean",
+        "active_requests": "number",
+        "match_score": "number (0-100)"
+      }
+    },
+    {
+      "name": "cssVariables",
+      "source": "shared.js",
+      "type": "Object",
+      "description": "CSS custom properties for light and dark themes",
+      "themes": ["light", "dark"],
+      "variables": [
+        "--bg-primary",
+        "--bg-secondary",
+        "--text-primary",
+        "--text-secondary",
+        "--border",
+        "--accent",
+        "--accent-hover",
+        "--success",
+        "--warning",
+        "--error"
+      ]
+    },
+    {
+      "name": "translations",
+      "source": "shared.js",
+      "type": "Object",
+      "description": "i18n translations for Swedish and English",
+      "languages": ["sv", "en"],
+      "sections": [
+        "nav",
+        "sidebar",
+        "breadcrumb",
+        "contentStudio",
+        "dashboard",
+        "stats",
+        "deals",
+        "recommended",
+        "table",
+        "status",
+        "action",
+        "hero",
+        "howItWorks",
+        "forHotels",
+        "forInfluencers",
+        "footer",
+        "dealFlow",
+        "proposal",
+        "reviewDelivery",
+        "dealStatus",
+        "dashboardExtra",
+        "findHotels"
+      ]
+    }
+  ],
+  "eventListeners": [
+    {
+      "element": "#themeToggle",
+      "event": "click",
+      "handler": "toggleTheme",
+      "source": "shared.js / initShared()"
+    },
+    {
+      "element": "#langSelect",
+      "event": "change",
+      "handler": "changeLang(e.target.value)",
+      "source": "shared.js / initShared()"
+    },
+    {
+      "element": "#settingsToggle",
+      "event": "click",
+      "handler": "toggle settingsMenu.show class",
+      "source": "index.html / initSettingsDropdown()"
+    },
+    {
+      "element": "document",
+      "event": "click",
+      "handler": "close settings menu on outside click",
+      "source": "index.html / initSettingsDropdown()"
+    },
+    {
+      "element": "document",
+      "event": "DOMContentLoaded",
+      "handler": "initShared()",
+      "source": "shared.js",
+      "condition": "if document.readyState === 'loading'"
+    }
+  ],
+  "storageKeys": [
+    {
+      "key": "stayfindr-theme",
+      "type": "localStorage",
+      "values": ["light", "dark"],
+      "default": "light",
+      "usedBy": ["initTheme", "toggleTheme"]
+    },
+    {
+      "key": "stayfindr-lang",
+      "type": "localStorage",
+      "values": ["sv", "en"],
+      "default": "sv",
+      "usedBy": ["initLang", "changeLang"]
+    }
+  ],
+  "domSelectors": {
+    "theme": {
+      "#themeToggle": "Theme toggle button",
+      "#themeIcon": "Theme icon element (☀️/🌙)"
+    },
+    "language": {
+      "#langSelect": "Language select dropdown"
+    },
+    "settings": {
+      "#settingsToggle": "Settings dropdown toggle",
+      "#settingsMenu": "Settings dropdown menu"
+    },
+    "hotels": {
+      "#hotelsGrid": "Horizontally scrollable hotel cards container"
+    },
+    "i18n": {
+      "[data-i18n]": "Elements with translation keys"
+    }
+  }
+}
